@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PhotoMaker from '../../components/tools/PhotoMaker';
+import { buildDescription, buildFaq, buildFaqSchema, buildHowTo, buildTitle, sizeText } from '../../lib/seo/seo';
 
 export async function getStaticPaths() {
   const entries = await getCollection('requirements');
@@ -12,19 +13,55 @@ export async function getStaticPaths() {
 }
 
 const { req } = Astro.props;
-const title = `${req.countryName} ${req.document} – Free Online Photo Tool`;
+const title = buildTitle(req);
+const description = buildDescription(req);
+const size = sizeText(req.output);
+const faq = buildFaq(req);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = [buildHowTo(req, pageUrl), buildFaqSchema(req)];
 ---
-<Base title={title} description={`Make a ${req.countryName} ${req.document.toLowerCase()} on your device. Checks size, head position and lighting. Nothing is uploaded.`}>
-  <main class="mx-auto max-w-4xl space-y-6 p-4">
+<Base title={title} description={description} noindex={!req.verified} jsonLd={jsonLd}>
+  <main class="mx-auto max-w-4xl space-y-10 p-4">
     {!req.verified && import.meta.env.DEV && (
       <div role="status" class="rounded-lg border-2 border-amber-500 bg-amber-50 p-4 font-semibold text-amber-900 dark:bg-amber-950 dark:text-amber-100">
         Requirements pending verification. Values on this page are not yet confirmed against the official source.
       </div>
     )}
-    <h1 class="text-3xl font-bold">{req.countryName} {req.document}</h1>
+    <h1 class="text-3xl font-bold">{req.countryName} {req.document}{size ? ` – ${size}` : ''}</h1>
+
     <PhotoMaker client:visible requirement={req} />
-    <p class="text-sm text-[var(--color-muted)]">
-      Source: <a href={req.source_url} rel="noopener nofollow">official guidance</a> · Last verified: {req.last_verified}
-    </p>
+
+    <section aria-labelledby="req-heading" class="space-y-3">
+      <h2 id="req-heading" class="text-2xl font-semibold">Requirements summary</h2>
+      <ul class="list-disc space-y-1 pl-5">
+        <li>Size: {size ?? 'not confirmed yet'}</li>
+        {req.output.min_file_kb !== null && req.output.max_file_kb !== null && <li>File size: {req.output.min_file_kb} KB to {req.output.max_file_kb >= 1024 ? `${(req.output.max_file_kb / 1024).toFixed(0)} MB` : `${req.output.max_file_kb} KB`}</li>}
+        <li>Formats: {req.output.allowed_formats.length ? req.output.allowed_formats.join(', ') : 'not confirmed yet'}</li>
+        <li>Background: {req.background.description}</li>
+        {req.rules_text.map((r) => <li>{r}</li>)}
+      </ul>
+      <p class="text-sm text-[var(--color-muted)]">
+        Source: <a href={req.source_url} rel="noopener nofollow">official guidance</a> · Last verified: {req.last_verified}
+      </p>
+    </section>
+
+    <section aria-labelledby="how-heading" class="space-y-3">
+      <h2 id="how-heading" class="text-2xl font-semibold">How to make your {req.document.toLowerCase()}</h2>
+      <ol class="list-decimal space-y-1 pl-5">
+        <li>Choose a photo or take one with your camera. It is checked on your device.</li>
+        <li>Read the results and fix any failed checks.</li>
+        <li>Confirm the manual checklist, create the photo and download it.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="faq-heading" class="space-y-3">
+      <h2 id="faq-heading" class="text-2xl font-semibold">Frequently asked questions</h2>
+      {faq.map((f) => (
+        <details class="rounded-lg border border-[var(--color-border)] p-3">
+          <summary class="cursor-pointer font-semibold">{f.q}</summary>
+          <p class="mt-2 text-[var(--color-muted)]">{f.a}</p>
+        </details>
+      ))}
+    </section>
   </main>
 </Base>

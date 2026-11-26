@@ -1,15 +1,53 @@
 ---
-import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const entries = (await getCollection('requirements')).sort((a, b) => a.data.countryName.localeCompare(b.data.countryName));
+const popular = entries.filter((e) => ['us', 'in', 'gb', 'ca'].includes(e.data.country.toLowerCase()));
+const tools = [
+  { href: '/tools/compress-image/', name: 'Compress image to KB' },
+  { href: '/tools/compress-pdf/', name: 'Compress PDF' },
+  { href: '/tools/images-to-pdf/', name: 'Images to PDF' },
+  { href: '/tools/signature-resizer/', name: 'Signature resizer' },
+];
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Official documents &amp; photos</title>
-  </head>
-  <body>
-    <main class="mx-auto max-w-3xl p-4">
-      <h1 class="text-3xl font-bold">Get your photo &amp; documents ready for official applications</h1>
-    </main>
-  </body>
-</html>
+<Base title="Get your photo & documents ready for official applications – Free, private">
+  <main class="mx-auto max-w-4xl space-y-12 p-4">
+    <section class="space-y-4 pt-6">
+      <h1 class="text-4xl font-bold">Get your photo &amp; documents ready for official applications</h1>
+      <p class="text-lg text-[var(--color-muted)]">Free checks and fixes for passport and visa photos. Everything runs on your device: nothing is uploaded.</p>
+    </section>
+
+    <section aria-labelledby="countries" class="space-y-3">
+      <h2 id="countries" class="text-2xl font-semibold">Choose your country</h2>
+      <ul class="grid gap-2 sm:grid-cols-2">
+        {entries.map((e) => (
+          <li>
+            <a href={`/${e.data.country.toLowerCase()}/${e.data.slug}/`} class="block rounded-lg border border-[var(--color-border)] p-3 hover:border-[var(--color-accent)]">
+              {e.data.countryName}: {e.data.document}
+              {!e.data.verified && <span class="ml-2 text-sm text-amber-700 dark:text-amber-300">(pending verification)</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="popular" class="space-y-3">
+      <h2 id="popular" class="text-2xl font-semibold">Popular documents</h2>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {popular.map((e) => (
+          <li><a href={`/${e.data.country.toLowerCase()}/${e.data.slug}/`} class="block rounded-xl border border-[var(--color-border)] p-4 hover:border-[var(--color-accent)]">{e.data.countryName} {e.data.document}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="generic" class="space-y-3">
+      <h2 id="generic" class="text-2xl font-semibold">Image and PDF tools</h2>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {tools.map((t) => (
+          <li><a href={t.href} class="block rounded-xl border border-[var(--color-border)] p-4 hover:border-[var(--color-accent)]">{t.name}</a></li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Base>

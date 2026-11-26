@@ -4,8 +4,20 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  /** Absolute canonical URL. Defaults to this page's URL on the configured site. */
+  canonical?: string;
+  /** Keep this page out of search results (used for pages whose data is not verified). */
+  noindex?: boolean;
+  /** Extra JSON-LD objects to embed. */
+  jsonLd?: object[];
 }
-const { title, description = 'Prepare photos and documents for official applications. Files are processed on your device.' } = Astro.props;
+const {
+  title,
+  description = 'Prepare photos and documents for official applications. Files are processed on your device.',
+  canonical = new URL(Astro.url.pathname, Astro.site).href,
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
 // Optional analytics: set PUBLIC_PLAUSIBLE_SRC and PUBLIC_PLAUSIBLE_DOMAIN in .env. Nothing is loaded if unset.
 const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC as string | undefined;
 const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN as string | undefined;
@@ -17,6 +29,15 @@ const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN as string | unde
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {jsonLd.map((obj) => (
+      <script type="application/ld+json" set:html={JSON.stringify(obj)} />
+    ))}
     {plausibleSrc && plausibleDomain && <script defer data-domain={plausibleDomain} src={plausibleSrc}></script>}
   </head>
   <body class="min-h-screen antialiased">

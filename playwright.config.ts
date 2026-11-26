@@ -9,7 +9,7 @@ export default defineConfig({
   timeout: 120_000,
   use: {
     baseURL: 'http://localhost:4321',
-    trace: 'retain-on-failure',
+    trace: 'off',
   },
   projects: useSystemChrome
     ? [{ name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } }]

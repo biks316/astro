@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+// TODO: replace with the real contact address before launch.
+const email = 'contact@example.com';
+---
+<Base title="Contact – Official Photo & Doc Tools">
+  <main class="mx-auto max-w-3xl space-y-4 p-4">
+    <h1 class="text-3xl font-bold">Contact</h1>
+    <p>Found a wrong requirement or a bug? Send an email. Please don't send personal documents or photos by email.</p>
+    <p><a href={`mailto:${email}`} class="font-semibold underline">{email}</a></p>
+  </main>
+</Base>
