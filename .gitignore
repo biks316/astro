@@ -29,3 +29,6 @@ playwright-report/
 
 # local test photos: never commit real or personal images
 tests/fixtures/
+
+# lighthouse output
+lighthouse-results/
