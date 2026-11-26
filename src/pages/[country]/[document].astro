@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PhotoMaker from '../../components/tools/PhotoMaker';
+import { flagEmoji } from '../../lib/flags';
 import { buildDescription, buildFaq, buildFaqSchema, buildHowTo, buildTitle, sizeText } from '../../lib/seo/seo';
 
 export async function getStaticPaths() {
@@ -27,7 +28,31 @@ const jsonLd = [buildHowTo(req, pageUrl), buildFaqSchema(req)];
         Requirements pending verification. Values on this page are not yet confirmed against the official source.
       </div>
     )}
-    <h1 class="text-3xl font-bold">{req.countryName} {req.document}{size ? ` – ${size}` : ''}</h1>
+    <header class="space-y-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="text-5xl" aria-hidden="true">{flagEmoji(req.country)}</span>
+        <div class="min-w-0 flex-1 space-y-1">
+          <p class="text-sm font-medium text-[var(--color-muted)]">{req.countryName}</p>
+          <h1 class="text-3xl font-bold tracking-tight">{req.document}{size ? ` – ${size}` : ''}</h1>
+        </div>
+        <span class:list={['rounded-full px-3 py-1 text-sm font-semibold', req.verified ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200' : 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-100']}>
+          {req.verified ? '✓ Verified' : '⏳ Pending verification'}
+        </span>
+      </div>
+      <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { label: 'Size', value: size ?? 'Not confirmed yet' },
+          { label: 'File size', value: req.output.min_file_kb !== null && req.output.max_file_kb !== null ? `${req.output.min_file_kb} KB – ${req.output.max_file_kb >= 1024 ? `${(req.output.max_file_kb / 1024).toFixed(0)} MB` : `${req.output.max_file_kb} KB`}` : 'Not confirmed yet' },
+          { label: 'Format', value: req.output.allowed_formats.length ? req.output.allowed_formats.join(', ') : 'Not confirmed yet' },
+          { label: 'Background', value: req.background.target_hex ? `Plain ${req.background.target_hex}` : 'Plain, light' },
+        ].map((s) => (
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-accent)]/5 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--color-muted)]">{s.label}</dt>
+            <dd class="mt-1 font-semibold">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </header>
 
     <PhotoMaker client:visible requirement={req} />
 

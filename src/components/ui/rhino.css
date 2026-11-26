@@ -1,0 +1,157 @@
+/* Rhino buddy: a chunky grey rhino in the bottom-left corner. All names are prefixed with rh- or rhino-
+   so they cannot clash with the Yellow Cat's styles. */
+
+.rhino-buddy .p-tail, .rhino-buddy .p-body, .rhino-buddy .p-head, .rhino-buddy .p-ear-l, .rhino-buddy .p-ear-r,
+.rhino-buddy .p-arm-l, .rhino-buddy .p-arm-r, .rhino-buddy .p-leg-l, .rhino-buddy .p-leg-r, .rhino-buddy .eyes-open,
+.rhino-buddy .eyes-happy, .rhino-buddy .eyes-closed, .rhino-buddy .eyes-wink, .rhino-buddy .zzz,
+.rhino-buddy .hearts, .rhino-buddy .dust, .rhino-buddy .sweat, .rhino-buddy .bang, .rhino-buddy .sparkles, .rhino-buddy .spark {
+  transform-box: view-box;
+}
+.rhino-buddy .p-tail { transform-origin: 96px 92px; }
+.rhino-buddy .p-body { transform-origin: 60px 110px; }
+.rhino-buddy .p-head { transform-origin: 60px 74px; }
+.rhino-buddy .p-ear-l { transform-origin: 36px 46px; }
+.rhino-buddy .p-ear-r { transform-origin: 84px 46px; }
+.rhino-buddy .p-arm-l { transform-origin: 32px 84px; }
+.rhino-buddy .p-arm-r { transform-origin: 88px 84px; }
+.rhino-buddy .p-leg-l { transform-origin: 42px 98px; }
+.rhino-buddy .p-leg-r { transform-origin: 78px 98px; }
+.rhino-buddy .eyes-open, .rhino-buddy .eyes-happy, .rhino-buddy .eyes-closed, .rhino-buddy .eyes-wink { transform-origin: 60px 50px; }
+.rhino-buddy .zzz { transform-origin: 96px 20px; }
+.rhino-buddy .spark { transform-box: fill-box; transform-origin: center; }
+.rhino-buddy .blush { opacity: 0.4; }
+
+/* Hidden until a gesture shows them */
+.rhino-buddy .eyes-happy, .rhino-buddy .eyes-closed, .rhino-buddy .eyes-wink,
+.rhino-buddy .mouth-laugh, .rhino-buddy .mouth-o, .rhino-buddy .mouth-sleep,
+.rhino-buddy .zzz, .rhino-buddy .hearts, .rhino-buddy .dust, .rhino-buddy .sweat,
+.rhino-buddy .sparkles, .rhino-buddy .bang { opacity: 0; }
+
+/* ---------- Idle life ---------- */
+@keyframes rh-blink { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(0.08); } }
+@keyframes rh-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.98); } }
+@keyframes rh-head { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2deg); } }
+@keyframes rh-tail { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+@keyframes rh-ear { 0%, 88%, 100% { transform: rotate(0deg); } 92% { transform: rotate(-12deg); } 96% { transform: rotate(5deg); } }
+
+.rhino-buddy .eyes-open { animation: rh-blink 4.6s infinite; }
+.rhino-buddy .p-body { animation: rh-breathe 3.4s ease-in-out infinite; }
+.rhino-buddy .p-head { animation: rh-head 3.8s ease-in-out infinite; }
+.rhino-buddy .p-tail { animation: rh-tail 2.6s ease-in-out infinite; }
+.rhino-buddy .p-ear-l { animation: rh-ear 6.5s infinite; }
+.rhino-buddy .p-ear-r { animation: rh-ear 7.2s infinite reverse; }
+
+/* ---------- Shared keyframes ---------- */
+@keyframes rh-wave-r {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(-115deg); }
+  30% { transform: rotate(-132deg); }
+  40% { transform: rotate(-100deg); }
+  50% { transform: rotate(-132deg); }
+  60% { transform: rotate(-100deg); }
+  70% { transform: rotate(-132deg); }
+  80% { transform: rotate(-115deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes rh-flex-l { 0%, 100% { transform: rotate(0deg); } 25%, 75% { transform: rotate(132deg); } }
+@keyframes rh-flex-r { 0%, 100% { transform: rotate(0deg); } 25%, 75% { transform: rotate(-132deg); } }
+@keyframes rh-stomp { 0%, 100% { transform: translateY(0) scale(1, 1); } 30% { transform: translateY(8px) scale(1.04, 0.94); } 60% { transform: translateY(-6px); } }
+@keyframes rh-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+@keyframes rh-leg-fwd { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(20deg); } }
+@keyframes rh-leg-back { 0%, 100% { transform: rotate(20deg); } 50% { transform: rotate(-20deg); } }
+@keyframes rh-arm-swing-l { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes rh-arm-swing-r { from { transform: rotate(22deg); } to { transform: rotate(-22deg); } }
+@keyframes rh-charge { 0% { transform: translateX(-30px); } 40% { transform: translateX(10px); } 70% { transform: translateX(-4px); } 100% { transform: translateX(0); } }
+@keyframes rh-sneeze { 0% { transform: rotate(0deg); } 40% { transform: rotate(-16deg) translateY(-3px); } 60% { transform: rotate(10deg) translateY(4px); } 100% { transform: rotate(0deg); } }
+@keyframes rh-dust { 0% { opacity: 0; transform: scale(0.4); } 30% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5) translateY(-6px); } }
+@keyframes rh-twinkle { 0%, 100% { opacity: 0; transform: scale(0.4); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes rh-zzz { 0% { opacity: 0; transform: translateY(6px); } 40%, 70% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes rh-hearts { 0% { opacity: 0; transform: translateY(8px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-18px); } }
+@keyframes rh-walk { 0% { transform: translateX(0); } 48% { transform: translateX(62vw); } 52% { transform: translateX(62vw); } 100% { transform: translateX(0); } }
+@keyframes rh-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes rh-laugh-shake { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+
+/* ---------- Gestures: root class g-<name> ---------- */
+
+/* Stomp: a heavy step and dust puffs */
+.rhino-buddy.g-stomp .p-body { animation: rh-stomp 0.5s ease-in-out 2; }
+.rhino-buddy.g-stomp .p-leg-l { animation: rh-stomp 0.5s ease-in-out 2; }
+.rhino-buddy.g-stomp .p-leg-r { animation: rh-stomp 0.5s ease-in-out 0.25s 2; }
+.rhino-buddy.g-stomp .eyes-open, .rhino-buddy.g-stomp .mouth-smile { opacity: 0; }
+.rhino-buddy.g-stomp .eyes-happy, .rhino-buddy.g-stomp .mouth-o { opacity: 1; }
+.rhino-buddy.g-stomp .dust { opacity: 1; }
+.rhino-buddy.g-stomp .dust circle { animation: rh-dust 0.9s ease-out infinite; }
+.rhino-buddy.g-stomp .dust circle:nth-child(2) { animation-delay: 0.3s; }
+
+/* Flex: arms up with fists, happy */
+.rhino-buddy.g-flex .p-arm-l { animation: rh-flex-l 1.8s ease-in-out; }
+.rhino-buddy.g-flex .p-arm-r { animation: rh-flex-r 1.8s ease-in-out; }
+.rhino-buddy.g-flex .p-head { animation: rh-shake 0.2s linear infinite; }
+.rhino-buddy.g-flex .eyes-open, .rhino-buddy.g-flex .mouth-smile { opacity: 0; }
+.rhino-buddy.g-flex .eyes-happy, .rhino-buddy.g-flex .mouth-laugh { opacity: 1; }
+.rhino-buddy.g-flex .sparkles { opacity: 1; }
+.rhino-buddy.g-flex .spark { animation: rh-twinkle 0.7s ease-in-out infinite; }
+
+/* Nap: closed eyes, head droops, slow breathing, Z's */
+.rhino-buddy.g-nap .eyes-open, .rhino-buddy.g-nap .mouth-smile { opacity: 0; }
+.rhino-buddy.g-nap .eyes-closed, .rhino-buddy.g-nap .mouth-sleep { opacity: 1; }
+.rhino-buddy.g-nap .p-head { animation: none; transform: rotate(12deg) translateY(5px); transition: transform 500ms ease; }
+.rhino-buddy.g-nap .p-body { animation: rh-breathe 3.2s ease-in-out infinite; }
+.rhino-buddy.g-nap .zzz { opacity: 1; animation: rh-zzz 2.4s ease-in-out infinite; }
+
+/* Charge: rushes forward and back, head down */
+.rhino-buddy.g-charge { animation: rh-charge 1.6s ease-in-out; }
+.rhino-buddy.g-charge .p-leg-l { animation: rh-leg-fwd 0.3s ease-in-out infinite; }
+.rhino-buddy.g-charge .p-leg-r { animation: rh-leg-back 0.3s ease-in-out infinite; }
+.rhino-buddy.g-charge .p-arm-l { animation: rh-arm-swing-l 0.3s ease-in-out infinite alternate; }
+.rhino-buddy.g-charge .p-arm-r { animation: rh-arm-swing-r 0.3s ease-in-out infinite alternate; }
+.rhino-buddy.g-charge .p-head { animation: none; transform: rotate(-8deg) translateX(4px); }
+.rhino-buddy.g-charge .sweat { opacity: 1; }
+
+/* Laugh: squint, open mouth, body shakes */
+.rhino-buddy.g-laugh .eyes-open, .rhino-buddy.g-laugh .mouth-smile { opacity: 0; }
+.rhino-buddy.g-laugh .eyes-happy, .rhino-buddy.g-laugh .mouth-laugh { opacity: 1; }
+.rhino-buddy.g-laugh .p-body { animation: rh-laugh-shake 0.25s ease-in-out 7; }
+.rhino-buddy.g-laugh .p-head { animation: rh-bob 0.25s ease-in-out 7; }
+.rhino-buddy.g-laugh .p-arm-l { animation: rh-flex-l 1.8s ease-in-out; }
+.rhino-buddy.g-laugh .p-arm-r { animation: rh-flex-r 1.8s ease-in-out; }
+
+/* Wave: right arm waves */
+.rhino-buddy.g-wave .p-arm-r { animation: rh-wave-r 2s ease-in-out; }
+.rhino-buddy.g-wave .eyes-open, .rhino-buddy.g-wave .mouth-smile { opacity: 0; }
+.rhino-buddy.g-wave .eyes-happy { opacity: 1; }
+
+/* Sneeze: head pulls back and snaps forward, eyes shut */
+.rhino-buddy.g-sneeze .p-head { animation: rh-sneeze 1.2s ease-in-out; }
+.rhino-buddy.g-sneeze .eyes-open, .rhino-buddy.g-sneeze .mouth-smile { opacity: 0; }
+.rhino-buddy.g-sneeze .eyes-closed, .rhino-buddy.g-sneeze .mouth-o { opacity: 1; }
+
+/* Shy: head tilts, blush, arms on the belly */
+.rhino-buddy.g-shy .p-head { animation: none; transform: rotate(-14deg) translateX(-3px); transition: transform 300ms; }
+.rhino-buddy.g-shy .blush { opacity: 0.9; }
+.rhino-buddy.g-shy .eyes-open { opacity: 0; }
+.rhino-buddy.g-shy .eyes-wink { opacity: 1; }
+
+/* Love: hearts float up, sways */
+.rhino-buddy.g-love .p-body { animation: rh-bob 0.8s ease-in-out infinite; }
+.rhino-buddy.g-love .eyes-open, .rhino-buddy.g-love .mouth-smile { opacity: 0; }
+.rhino-buddy.g-love .eyes-happy { opacity: 1; }
+.rhino-buddy.g-love .blush { opacity: 0.9; }
+.rhino-buddy.g-love .hearts { opacity: 1; }
+.rhino-buddy.g-love .hearts path { animation: rh-hearts 1.6s ease-out infinite; }
+.rhino-buddy.g-love .hearts path:nth-child(2) { animation-delay: 0.5s; }
+.rhino-buddy.g-love .hearts path:nth-child(3) { animation-delay: 1s; }
+
+/* Walk: heavy steps across the bottom of the screen and back */
+.rhino-walk { animation: rh-walk 8s ease-in-out forwards; }
+.rhino-buddy.g-walk .p-leg-l { animation: rh-leg-fwd 0.6s ease-in-out infinite; }
+.rhino-buddy.g-walk .p-leg-r { animation: rh-leg-back 0.6s ease-in-out infinite; }
+.rhino-buddy.g-walk .p-arm-l { animation: rh-arm-swing-l 0.6s ease-in-out infinite alternate; }
+.rhino-buddy.g-walk .p-arm-r { animation: rh-arm-swing-r 0.6s ease-in-out infinite alternate; }
+.rhino-buddy.g-walk .p-body { animation: rh-bob 0.3s ease-in-out infinite; }
+.rhino-buddy.g-walk .dust { opacity: 1; }
+.rhino-buddy.g-walk .dust circle { animation: rh-dust 0.8s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rhino-buddy, .rhino-buddy * { animation: none !important; transition: none !important; }
+}

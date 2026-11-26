@@ -1,51 +1,76 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import CountryFinder, { type CountryEntry } from '../components/ui/CountryFinder';
+import CountryName from '../components/ui/CountryName.astro';
 
 const entries = (await getCollection('requirements')).sort((a, b) => a.data.countryName.localeCompare(b.data.countryName));
+const finderEntries: CountryEntry[] = entries.map((e) => ({
+  code: e.data.country,
+  countryName: e.data.countryName,
+  document: e.data.document,
+  href: `/${e.data.country.toLowerCase()}/${e.data.slug}/`,
+  verified: e.data.verified,
+}));
 const popular = entries.filter((e) => ['us', 'in', 'gb', 'ca'].includes(e.data.country.toLowerCase()));
 const tools = [
-  { href: '/tools/compress-image/', name: 'Compress image to KB' },
-  { href: '/tools/compress-pdf/', name: 'Compress PDF' },
-  { href: '/tools/images-to-pdf/', name: 'Images to PDF' },
-  { href: '/tools/signature-resizer/', name: 'Signature resizer' },
+  { href: '/tools/compress-image/', name: 'Compress image to KB', text: 'Shrink a JPG or PNG under a target size.', icon: '🗜️' },
+  { href: '/tools/compress-pdf/', name: 'Compress PDF', text: 'Make a PDF smaller.', icon: '📄' },
+  { href: '/tools/images-to-pdf/', name: 'Images to PDF', text: 'Combine photos into one PDF.', icon: '🖼️' },
+  { href: '/tools/signature-resizer/', name: 'Signature resizer', text: 'Clean and resize a signature.', icon: '✍️' },
+  { href: '/tools/sign-pdf/', name: 'Sign PDF', text: 'Sign a page of your PDF.', icon: '🖊️' },
 ];
 ---
 <Base title="Get your photo & documents ready for official applications – Free, private">
-  <main class="mx-auto max-w-4xl space-y-12 p-4">
-    <section class="space-y-4 pt-6">
-      <h1 class="text-4xl font-bold">Get your photo &amp; documents ready for official applications</h1>
-      <p class="text-lg text-[var(--color-muted)]">Free checks and fixes for passport and visa photos. Everything runs on your device: nothing is uploaded.</p>
+  <main class="mx-auto max-w-5xl space-y-14 px-4 pb-6 pt-8">
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 p-8 text-white shadow-xl sm:p-12">
+      <div aria-hidden="true" class="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-white/10 blur-2xl"></div>
+      <div class="relative max-w-2xl space-y-5">
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm font-medium">🔒 Nothing is uploaded</p>
+        <h1 class="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Get your photo &amp; documents ready for official applications</h1>
+        <p class="text-lg text-white/85">Free checks and fixes for passport and visa photos. Everything runs on your device.</p>
+        <a href="#countries" class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-indigo-700 shadow transition hover:-translate-y-0.5 hover:shadow-lg">
+          Choose your country →
+        </a>
+      </div>
     </section>
 
-    <section aria-labelledby="countries" class="space-y-3">
-      <h2 id="countries" class="text-2xl font-semibold">Choose your country</h2>
-      <ul class="grid gap-2 sm:grid-cols-2">
-        {entries.map((e) => (
+    <section id="countries" aria-labelledby="countries-heading" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 id="countries-heading" class="text-2xl font-bold tracking-tight">Choose your country</h2>
+        <p class="text-[var(--color-muted)]">Search for a country or a document, then pick the one you need.</p>
+      </div>
+      <CountryFinder client:load entries={finderEntries} />
+    </section>
+
+    <section aria-labelledby="popular" class="space-y-5">
+      <h2 id="popular" class="text-2xl font-bold tracking-tight">Popular documents</h2>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {popular.map((e) => (
           <li>
-            <a href={`/${e.data.country.toLowerCase()}/${e.data.slug}/`} class="block rounded-lg border border-[var(--color-border)] p-3 hover:border-[var(--color-accent)]">
-              {e.data.countryName}: {e.data.document}
-              {!e.data.verified && <span class="ml-2 text-sm text-amber-700 dark:text-amber-300">(pending verification)</span>}
+            <a href={`/${e.data.country.toLowerCase()}/${e.data.slug}/`} class="group flex items-center justify-between gap-3 rounded-2xl border border-[var(--color-border)] p-4 transition hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]/5">
+              <span class="space-y-1">
+                <span class="block font-semibold"><CountryName code={e.data.country} name={e.data.countryName} /></span>
+                <span class="block text-sm text-[var(--color-muted)]">{e.data.document}</span>
+              </span>
+              <span aria-hidden="true" class="text-[var(--color-muted)] transition group-hover:translate-x-1 group-hover:text-[var(--color-accent)]">→</span>
             </a>
           </li>
         ))}
       </ul>
     </section>
 
-    <section aria-labelledby="popular" class="space-y-3">
-      <h2 id="popular" class="text-2xl font-semibold">Popular documents</h2>
-      <ul class="grid gap-3 sm:grid-cols-2">
-        {popular.map((e) => (
-          <li><a href={`/${e.data.country.toLowerCase()}/${e.data.slug}/`} class="block rounded-xl border border-[var(--color-border)] p-4 hover:border-[var(--color-accent)]">{e.data.countryName} {e.data.document}</a></li>
-        ))}
-      </ul>
-    </section>
-
-    <section aria-labelledby="generic" class="space-y-3">
-      <h2 id="generic" class="text-2xl font-semibold">Image and PDF tools</h2>
-      <ul class="grid gap-3 sm:grid-cols-2">
+    <section aria-labelledby="generic" class="space-y-5">
+      <h2 id="generic" class="text-2xl font-bold tracking-tight">Image and PDF tools</h2>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {tools.map((t) => (
-          <li><a href={t.href} class="block rounded-xl border border-[var(--color-border)] p-4 hover:border-[var(--color-accent)]">{t.name}</a></li>
+          <li>
+            <a href={t.href} class="group block h-full rounded-2xl border border-[var(--color-border)] p-5 transition hover:-translate-y-0.5 hover:border-[var(--color-accent)] hover:shadow-md">
+              <span aria-hidden="true" class="mb-3 flex size-11 items-center justify-center rounded-xl bg-[var(--color-accent)]/10 text-2xl">{t.icon}</span>
+              <span class="block font-semibold">{t.name}</span>
+              <span class="mt-1 block text-sm text-[var(--color-muted)]">{t.text}</span>
+            </a>
+          </li>
         ))}
       </ul>
     </section>

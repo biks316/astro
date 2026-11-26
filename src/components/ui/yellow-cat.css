@@ -1,0 +1,194 @@
+/* Route cat: every body part is its own group so gestures can move them independently.
+   transform-box: view-box makes transform-origin use the cat's 120 x 120 drawing units. */
+
+.yellow-cat .p-tail, .yellow-cat .p-body, .yellow-cat .p-head, .yellow-cat .p-ear-l, .yellow-cat .p-ear-r,
+.yellow-cat .p-arm-l, .yellow-cat .p-arm-r, .yellow-cat .p-leg-l, .yellow-cat .p-leg-r, .yellow-cat .eyes-open,
+.yellow-cat .eyes-closed, .yellow-cat .eyes-happy, .yellow-cat .eyes-wink, .yellow-cat .brows, .yellow-cat .zzz,
+.yellow-cat .sparkles, .yellow-cat .bang, .yellow-cat .spark {
+  transform-box: view-box;
+}
+.yellow-cat .p-tail { transform-origin: 84px 98px; }
+.yellow-cat .p-body { transform-origin: 60px 110px; }
+.yellow-cat .p-head { transform-origin: 60px 78px; }
+.yellow-cat .p-ear-l { transform-origin: 40px 34px; }
+.yellow-cat .p-ear-r { transform-origin: 80px 34px; }
+.yellow-cat .p-arm-l { transform-origin: 40px 84px; }
+.yellow-cat .p-arm-r { transform-origin: 80px 84px; }
+.yellow-cat .p-leg-l { transform-origin: 50px 96px; }
+.yellow-cat .p-leg-r { transform-origin: 70px 96px; }
+.yellow-cat .eyes-open, .yellow-cat .eyes-happy, .yellow-cat .eyes-closed, .yellow-cat .eyes-wink { transform-box: view-box; transform-origin: 60px 47px; }
+.yellow-cat .zzz { transform-origin: 96px 20px; }
+.yellow-cat .spark { transform-box: fill-box; transform-origin: center; }
+
+/* Expression parts: only the matching ones are visible. */
+.yellow-cat .eyes-closed, .yellow-cat .eyes-happy, .yellow-cat .eyes-wink,
+.yellow-cat .mouth-laugh, .yellow-cat .mouth-o, .yellow-cat .mouth-sleep,
+.yellow-cat .zzz, .yellow-cat .sparkles, .yellow-cat .bang { opacity: 0; }
+.yellow-cat .blush { opacity: 0.45; }
+
+/* ---------- Idle life (always on) ---------- */
+@keyframes idle-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+@keyframes idle-tail { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(13deg); } }
+@keyframes idle-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.025, 0.985); } }
+@keyframes idle-head { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2deg); } }
+@keyframes idle-ear-l { 0%, 86%, 100% { transform: rotate(0deg); } 90% { transform: rotate(-16deg); } 94% { transform: rotate(6deg); } }
+@keyframes idle-ear-r { 0%, 90%, 100% { transform: rotate(0deg); } 93% { transform: rotate(14deg); } 97% { transform: rotate(-5deg); } }
+
+.yellow-cat .eyes-open { animation: idle-blink 4.2s infinite; }
+.yellow-cat .p-tail { animation: idle-tail 2.2s ease-in-out infinite; }
+.yellow-cat .p-body { animation: idle-breathe 3s ease-in-out infinite; }
+.yellow-cat .p-head { animation: idle-head 3.4s ease-in-out infinite; }
+.yellow-cat .p-ear-l { animation: idle-ear-l 6s infinite; }
+.yellow-cat .p-ear-r { animation: idle-ear-r 6.5s infinite; }
+
+/* ---------- Keyframes shared by gestures ---------- */
+@keyframes arm-wave-r {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(-120deg); }
+  30% { transform: rotate(-138deg); }
+  40% { transform: rotate(-104deg); }
+  50% { transform: rotate(-138deg); }
+  60% { transform: rotate(-104deg); }
+  70% { transform: rotate(-138deg); }
+  80% { transform: rotate(-120deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes arm-up-l { 0%, 100% { transform: rotate(0deg); } 20%, 80% { transform: rotate(118deg); } }
+@keyframes arm-up-r { 0%, 100% { transform: rotate(0deg); } 20%, 80% { transform: rotate(-118deg); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes laugh-head { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(-5deg); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-16px); } 70% { transform: translateY(0); } }
+@keyframes step { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+@keyframes swing-l { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+@keyframes swing-r { from { transform: rotate(28deg); } to { transform: rotate(-28deg); } }
+@keyframes dance-l { from { transform: rotate(50deg); } to { transform: rotate(125deg); } }
+@keyframes dance-r { from { transform: rotate(-50deg); } to { transform: rotate(-125deg); } }
+@keyframes sway { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.4); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes zzz-float { 0% { opacity: 0; transform: translateY(6px); } 40%, 70% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes spin-body { 0% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(360deg) translateY(-12px); } 100% { transform: rotate(720deg) translateY(0); } }
+@keyframes roll-body { 0% { transform: translateX(0) rotate(0deg); } 100% { transform: translateX(-22px) rotate(-360deg); } }
+@keyframes run-body { 0% { transform: translateX(34px); } 30% { transform: translateX(-6px); } 60% { transform: translateX(4px); } 100% { transform: translateX(0); } }
+@keyframes jump-body { 0% { transform: translateY(0); } 30% { transform: translateY(-20px); } 60% { transform: translateY(0); } 80% { transform: translateY(-4px); } 100% { transform: translateY(0); } }
+@keyframes breathe-slow { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.97); } }
+
+/* ---------- Gestures: root class g-<name> ---------- */
+
+/* Wave: right arm waves, happy face */
+.yellow-cat.g-wave .p-arm-r { animation: arm-wave-r 2s ease-in-out; }
+.yellow-cat.g-wave .eyes-open, .yellow-cat.g-wave .mouth-smile { opacity: 0; }
+.yellow-cat.g-wave .eyes-happy { opacity: 1; }
+.yellow-cat.g-wave .p-head { transform: rotate(-4deg); animation: none; }
+
+/* Laugh: squinting eyes, open mouth, both arms up, bouncing */
+.yellow-cat.g-laugh .eyes-open, .yellow-cat.g-laugh .mouth-smile { opacity: 0; }
+.yellow-cat.g-laugh .eyes-happy, .yellow-cat.g-laugh .mouth-laugh { opacity: 1; }
+.yellow-cat.g-laugh .p-head { animation: laugh-head 0.3s ease-in-out 6; }
+.yellow-cat.g-laugh .p-body { animation: bounce 0.3s ease-in-out 6; }
+.yellow-cat.g-laugh .p-arm-l { animation: arm-up-l 1.8s ease-in-out; }
+.yellow-cat.g-laugh .p-arm-r { animation: arm-up-r 1.8s ease-in-out; }
+.yellow-cat.g-laugh .sparkles { opacity: 1; }
+.yellow-cat.g-laugh .spark { animation: twinkle 0.8s ease-in-out infinite; }
+.yellow-cat.g-laugh .spark:nth-child(2) { animation-delay: 0.3s; }
+
+/* Sleep: closed eyes, head tilted, ears droop, slow breathing, floating Z's */
+.yellow-cat.g-sleep .eyes-open, .yellow-cat.g-sleep .mouth-smile { opacity: 0; }
+.yellow-cat.g-sleep .eyes-closed { opacity: 1; }
+.yellow-cat.g-sleep .mouth-sleep { opacity: 1; }
+.yellow-cat.g-sleep .p-head { animation: none; transform: rotate(14deg) translateY(4px); transition: transform 500ms ease; }
+.yellow-cat.g-sleep .p-ear-l { animation: none; transform: rotate(-26deg); transition: transform 500ms ease; }
+.yellow-cat.g-sleep .p-ear-r { animation: none; transform: rotate(26deg); transition: transform 500ms ease; }
+.yellow-cat.g-sleep .p-body { animation: breathe-slow 3s ease-in-out infinite; }
+.yellow-cat.g-sleep .zzz { opacity: 1; animation: zzz-float 2.4s ease-in-out infinite; }
+.yellow-cat.g-sleep .zzz text:nth-child(2) { animation: zzz-float 2.4s ease-in-out 1.2s infinite; }
+
+/* Run: legs step, arms swing, body dashes in */
+.yellow-cat.g-run { animation: run-body 1.6s ease-in-out; }
+.yellow-cat.g-run .p-leg-l { animation: step 0.25s ease-in-out infinite alternate; }
+.yellow-cat.g-run .p-leg-r { animation: step 0.25s ease-in-out 0.125s infinite alternate; }
+.yellow-cat.g-run .p-arm-l { animation: swing-l 0.5s ease-in-out infinite alternate; }
+.yellow-cat.g-run .p-arm-r { animation: swing-r 0.5s ease-in-out infinite alternate; }
+.yellow-cat.g-run .p-head { animation: none; transform: rotate(6deg) translateX(3px); }
+
+/* Roll: whole body rolls sideways */
+.yellow-cat.g-roll { animation: roll-body 1.4s ease-in-out; }
+.yellow-cat.g-roll .eyes-open { opacity: 0; }
+.yellow-cat.g-roll .eyes-happy { opacity: 1; }
+
+/* Spin: body spins, ears flare, arms out */
+.yellow-cat.g-spin { animation: spin-body 1.4s ease-in-out; }
+.yellow-cat.g-spin .p-ear-l { animation: none; transform: rotate(-30deg); transition: transform 300ms; }
+.yellow-cat.g-spin .p-ear-r { animation: none; transform: rotate(30deg); transition: transform 300ms; }
+.yellow-cat.g-spin .p-arm-l { animation: none; transform: rotate(88deg); transition: transform 300ms; }
+.yellow-cat.g-spin .p-arm-r { animation: none; transform: rotate(-88deg); transition: transform 300ms; }
+.yellow-cat.g-spin .eyes-open { opacity: 0; }
+.yellow-cat.g-spin .eyes-happy { opacity: 1; }
+.yellow-cat.g-spin .sparkles { opacity: 1; }
+.yellow-cat.g-spin .spark { animation: twinkle 0.7s ease-in-out infinite; }
+
+/* Wiggle (dance): arms pump, head sways */
+.yellow-cat.g-wiggle .p-arm-l { animation: dance-l 0.45s ease-in-out infinite alternate; }
+.yellow-cat.g-wiggle .p-arm-r { animation: dance-r 0.45s ease-in-out 0.22s infinite alternate; }
+.yellow-cat.g-wiggle .p-head { animation: sway 0.45s ease-in-out infinite alternate; }
+.yellow-cat.g-wiggle .p-body { animation: bounce 0.45s ease-in-out infinite; }
+.yellow-cat.g-wiggle .eyes-open, .yellow-cat.g-wiggle .mouth-smile { opacity: 0; }
+.yellow-cat.g-wiggle .eyes-happy { opacity: 1; }
+.yellow-cat.g-wiggle .mouth-laugh { opacity: 1; }
+.yellow-cat.g-wiggle .sparkles { opacity: 1; }
+.yellow-cat.g-wiggle .spark { animation: twinkle 0.6s ease-in-out infinite; }
+
+/* Wink: head tilts, one eye winks */
+.yellow-cat.g-wink .p-head { animation: none; transform: rotate(-12deg) translateX(-3px); transition: transform 300ms; }
+.yellow-cat.g-wink .eyes-open { opacity: 0; }
+.yellow-cat.g-wink .eyes-wink { opacity: 1; }
+.yellow-cat.g-wink .p-ear-l { animation: none; transform: rotate(-10deg); }
+
+/* Surprise: jump, eyes wide, arms up, ears up, "!" */
+.yellow-cat.g-surprise { animation: jump-body 1.2s ease-out; }
+.yellow-cat.g-surprise .eyes-open { transform: scale(1.18); transform-origin: 60px 47px; }
+.yellow-cat.g-surprise .mouth-smile { opacity: 0; }
+.yellow-cat.g-surprise .mouth-o { opacity: 1; }
+.yellow-cat.g-surprise .bang { opacity: 1; animation: twinkle 1s ease-in-out infinite; }
+.yellow-cat.g-surprise .brows { transform: translateY(-3px); }
+.yellow-cat.g-surprise .p-ear-l { animation: none; transform: rotate(-12deg); transition: transform 150ms; }
+.yellow-cat.g-surprise .p-ear-r { animation: none; transform: rotate(12deg); transition: transform 150ms; }
+.yellow-cat.g-surprise .p-arm-l { animation: arm-up-l 1.2s ease-out; }
+.yellow-cat.g-surprise .p-arm-r { animation: arm-up-r 1.2s ease-out; }
+
+/* Cheer: both arms up, hopping, sparkles */
+.yellow-cat.g-cheer { animation: hop 0.5s ease-out 3; }
+.yellow-cat.g-cheer .p-arm-l { animation: arm-up-l 1.6s ease-in-out; }
+.yellow-cat.g-cheer .p-arm-r { animation: arm-up-r 1.6s ease-in-out; }
+.yellow-cat.g-cheer .eyes-open, .yellow-cat.g-cheer .mouth-smile { opacity: 0; }
+.yellow-cat.g-cheer .eyes-happy, .yellow-cat.g-cheer .mouth-laugh { opacity: 1; }
+.yellow-cat.g-cheer .sparkles { opacity: 1; }
+.yellow-cat.g-cheer .spark { animation: twinkle 0.6s ease-in-out infinite; }
+
+/* Walk: the cat walks left across the bottom of the screen, then back. Legs step, arms swing, body bobs. */
+@keyframes walk-across {
+  0% { transform: translateX(0); }
+  48% { transform: translateX(-62vw); }
+  52% { transform: translateX(-62vw); }
+  100% { transform: translateX(0); }
+}
+@keyframes leg-fwd { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(24deg); } }
+@keyframes leg-back { 0%, 100% { transform: rotate(24deg); } 50% { transform: rotate(-24deg); } }
+@keyframes walk-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes walk-head { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.yellow-walk { animation: walk-across 8s ease-in-out forwards; }
+.yellow-cat.g-walk .p-leg-l { animation: leg-fwd 0.5s ease-in-out infinite; }
+.yellow-cat.g-walk .p-leg-r { animation: leg-back 0.5s ease-in-out infinite; }
+.yellow-cat.g-walk .p-arm-l { animation: swing-l 0.5s ease-in-out infinite alternate; }
+.yellow-cat.g-walk .p-arm-r { animation: swing-r 0.5s ease-in-out infinite alternate; }
+.yellow-cat.g-walk .p-body { animation: walk-bob 0.25s ease-in-out infinite; }
+.yellow-cat.g-walk .p-head { animation: walk-head 0.5s ease-in-out infinite; }
+.yellow-cat.g-walk .eyes-open { opacity: 1; }
+.yellow-cat.g-walk .mouth-smile { opacity: 1; }
+.yellow-cat.g-walk .p-tail { animation: idle-tail 0.8s ease-in-out infinite; }
+
+/* A gesture always puts the face back when it ends (the class is removed). */
+.yellow-cat .sparkles { transition: opacity 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .yellow-cat, .yellow-cat * { animation: none !important; transition: none !important; }
+}

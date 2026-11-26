@@ -2,18 +2,29 @@
 import Base from '../../layouts/Base.astro';
 
 const tools = [
-  { href: '/tools/compress-image', name: 'Compress image to KB', text: 'Shrink a JPG or PNG under a target size.' },
-  { href: '/tools/compress-pdf', name: 'Compress PDF', text: 'Make a PDF smaller. Pages become images.' },
-  { href: '/tools/images-to-pdf', name: 'Images to PDF', text: 'Combine photos into one PDF, in any order.' },
-  { href: '/tools/signature-resizer', name: 'Signature resizer', text: 'Clean and resize a signature for a form.' },
+  { href: '/tools/compress-image', name: 'Compress image to KB', text: 'Shrink a JPG or PNG under a target size.', icon: '🗜️' },
+  { href: '/tools/compress-pdf', name: 'Compress PDF', text: 'Make a PDF smaller. Pages become images.', icon: '📄' },
+  { href: '/tools/images-to-pdf', name: 'Images to PDF', text: 'Combine photos into one PDF, in any order.', icon: '🖼️' },
+  { href: '/tools/signature-resizer', name: 'Signature resizer', text: 'Clean and resize a signature for a form.', icon: '✍️' },
+  { href: '/tools/sign-pdf', name: 'Sign PDF', text: 'Draw your signature and place it on a PDF.', icon: '🖊️' },
 ];
 ---
 <Base title="Free image and PDF tools – processed on your device">
-  <main class="mx-auto max-w-4xl space-y-6 p-4">
-    <h1 class="text-3xl font-bold">Image and PDF tools</h1>
-    <ul class="grid gap-4 sm:grid-cols-2">
+  <main class="mx-auto max-w-5xl space-y-8 px-4 pb-6 pt-8">
+    <header class="space-y-2">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Image and PDF tools</h1>
+      <p class="text-[var(--color-muted)]">Everything here runs in your browser. Your files are never uploaded.</p>
+    </header>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {tools.map((t) => (
-        <li><a href={t.href} class="block rounded-xl border border-[var(--color-border)] p-4 hover:border-[var(--color-accent)]"><span class="font-semibold">{t.name}</span><span class="block text-sm text-[var(--color-muted)]">{t.text}</span></a></li>
+        <li>
+          <a href={t.href} class="group block h-full rounded-2xl border border-[var(--color-border)] p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--color-accent)] hover:shadow-md">
+            <span aria-hidden="true" class="mb-4 flex size-12 items-center justify-center rounded-xl bg-[var(--color-accent)]/10 text-2xl">{t.icon}</span>
+            <span class="block font-semibold">{t.name}</span>
+            <span class="mt-1 block text-sm text-[var(--color-muted)]">{t.text}</span>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-accent)]">Open <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></span>
+          </a>
+        </li>
       ))}
     </ul>
   </main>

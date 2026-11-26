@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import * as Comlink from 'comlink';
 import { Download, Lock, ThumbsDown, ThumbsUp } from 'lucide-react';
 import type { Requirement } from '../../content/config';
 import DropZone from './DropZone';
@@ -10,8 +9,8 @@ import { outputPixels } from '../../lib/photo/output';
 import { renderPhoto, encodeJpeg } from '../../lib/photo/render';
 import { fitToBytes } from '../../lib/image/fit-to-bytes';
 import { track } from '../../lib/analytics';
-import { getPhotoWorker } from '../../workers/photo.client';
-import type { PhotoAnalysis } from '../../workers/photo.worker';
+import { analyzePhoto } from '../../workers/photo.client';
+import type { PhotoAnalysis } from '../../lib/photo/analyzer';
 
 interface Props {
   requirement: Requirement;
@@ -94,9 +93,7 @@ export default function PhotoMaker({ requirement: req }: Props) {
 
       setStage('analyzing');
       setStatus('Checking your photo on this device… (the first run loads the face models)');
-      const worker = await getPhotoWorker();
-      const copy = await createImageBitmap(bmp);
-      const a = await worker.analyze(Comlink.transfer(copy, [copy]));
+      const a = await analyzePhoto(bmp);
       setAnalysis(a);
       setStage('analyzed');
       setStatus('');

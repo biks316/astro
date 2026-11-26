@@ -1,0 +1,15 @@
+---
+import { flagEmoji } from '../../lib/flags';
+
+interface Props {
+  code: string;
+  name: string;
+  large?: boolean;
+}
+const { code, name, large = false } = Astro.props;
+const flag = flagEmoji(code);
+---
+<span class="inline-flex items-center gap-2">
+  {flag && <span aria-hidden="true" class:list={[large ? 'text-3xl' : 'text-lg']}>{flag}</span>}
+  <span>{name}</span>
+</span>

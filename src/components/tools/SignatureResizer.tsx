@@ -5,6 +5,7 @@ import { loadImage, isAcceptedImage } from '../../lib/image/load';
 import { fitToBytes } from '../../lib/image/fit-to-bytes';
 import { fitInside, inkBBox, otsuThreshold } from '../../lib/image/signature';
 import { encodeJpeg } from '../../lib/photo/render';
+import { buildSignaturePdf } from '../../lib/pdf/signature-pdf';
 import { track } from '../../lib/analytics';
 
 const TOOL = 'signature-resizer';
@@ -58,7 +59,7 @@ export default function SignatureResizer() {
   const [width, setWidth] = useState(300);
   const [height, setHeight] = useState(100);
   const [maxKb, setMaxKb] = useState('');
-  const [result, setResult] = useState<{ url: string; kb: number } | null>(null);
+  const [result, setResult] = useState<{ url: string; pdfUrl: string; kb: number } | null>(null);
   const [bitmap, setBitmap] = useState<ImageBitmap | null>(null);
 
   async function onFile(file: File) {
@@ -96,7 +97,9 @@ export default function SignatureResizer() {
       } else {
         blob = await encodeJpeg(canvas, 1, 0.92);
       }
-      setResult({ url: URL.createObjectURL(blob), kb: Math.round(blob.size / 1024) });
+      const pdfBytes = await buildSignaturePdf(new Uint8Array(await blob.arrayBuffer()), canvas.width, canvas.height);
+      const pdfBlob = new Blob([pdfBytes as BlobPart], { type: 'application/pdf' });
+      setResult({ url: URL.createObjectURL(blob), pdfUrl: URL.createObjectURL(pdfBlob), kb: Math.round(blob.size / 1024) });
       track('tool_completed', { tool: TOOL, country: 'none' });
     } catch {
       setError('Could not process the signature. Try a clearer photo on plain paper.');
@@ -136,7 +139,10 @@ export default function SignatureResizer() {
             <h2 className="font-semibold">3. Download</h2>
             <img src={result.url} alt="Cleaned signature preview" className="max-h-40 rounded-lg border border-[var(--color-border)] bg-white" />
             <p className="text-sm">About {result.kb} KB.</p>
-            <a href={result.url} download="signature.jpg" className="inline-flex min-h-12 items-center rounded-lg bg-[var(--color-accent)] px-5 py-3 font-semibold text-white">Download JPG</a>
+            <div className="flex flex-wrap gap-3">
+              <a href={result.url} download="signature.jpg" className="inline-flex min-h-12 items-center rounded-lg bg-[var(--color-accent)] px-5 py-3 font-semibold text-white">Download JPG</a>
+              <a href={result.pdfUrl} download="signature.pdf" className="inline-flex min-h-12 items-center rounded-lg border border-[var(--color-accent)] px-5 py-3 font-semibold text-[var(--color-accent)]">Download PDF</a>
+            </div>
           </li>
         )}
       </ol>

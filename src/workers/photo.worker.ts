@@ -1,133 +1,16 @@
 /// <reference lib="webworker" />
 /**
- * Runs all MediaPipe work off the main thread. Nothing here sends data over the network:
- * the WASM runtime and the model files are served from this site's own /public folder.
+ * Runs the photo analysis off the main thread when the browser supports it. The analysis itself is
+ * in src/lib/photo/analyzer.ts; photo.client.ts falls back to the main thread if this worker fails.
  */
 import * as Comlink from 'comlink';
-import { FaceDetector, FaceLandmarker, FilesetResolver, ImageSegmenter } from '@mediapipe/tasks-vision';
-import { measureFace, type FaceMetrics, type Pt } from '../lib/photo/geometry';
-import {
-  backgroundStats,
-  laplacianVariance,
-  meanLuma,
-  shadowImbalance,
-  stdLuma,
-  toGray,
-  type BackgroundStats,
-} from '../lib/photo/quality';
+import { analyzePhoto, initPhotoModels, type PhotoAnalysis } from '../lib/photo/analyzer';
 
-export interface PhotoAnalysis {
-  width: number;
-  height: number;
-  faceCount: number;
-  metrics: FaceMetrics | null;
-  blendshapes: Record<string, number> | null;
-  meanLuma: number;
-  stdLuma: number;
-  laplacianVar: number;
-  shadowImbalance: number;
-  background: BackgroundStats | null;
-  /** Per-pixel person confidence 0..1 (soft alpha), length width*height. Null if segmentation failed. */
-  personProb: Float32Array | null;
-}
+export type { PhotoAnalysis };
 
-let detector: FaceDetector | null = null;
-let landmarker: FaceLandmarker | null = null;
-let segmenter: ImageSegmenter | null = null;
-let ready: Promise<void> | null = null;
-
-function init(): Promise<void> {
-  ready ??= (async () => {
-    const vision = await FilesetResolver.forVisionTasks('/mediapipe/wasm');
-    detector = await FaceDetector.createFromOptions(vision, {
-      baseOptions: { modelAssetPath: '/models/blaze_face_short_range.tflite' },
-      runningMode: 'IMAGE',
-    });
-    landmarker = await FaceLandmarker.createFromOptions(vision, {
-      baseOptions: { modelAssetPath: '/models/face_landmarker.task' },
-      runningMode: 'IMAGE',
-      numFaces: 1,
-      outputFaceBlendshapes: true,
-    });
-    segmenter = await ImageSegmenter.createFromOptions(vision, {
-      baseOptions: { modelAssetPath: '/models/selfie_segmenter.tflite' },
-      runningMode: 'IMAGE',
-      // Confidence masks give soft edges; index 1 is the person class for the selfie model.
-      outputCategoryMask: false,
-      outputConfidenceMasks: true,
-    });
-  })();
-  return ready;
-}
-
-async function analyze(bitmap: ImageBitmap): Promise<PhotoAnalysis> {
-  await init();
-  const w = bitmap.width;
-  const h = bitmap.height;
-
-  const canvas = new OffscreenCanvas(w, h);
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  if (!ctx) throw new Error('OffscreenCanvas 2D context unavailable');
-  ctx.drawImage(bitmap, 0, 0);
-  const rgba = ctx.getImageData(0, 0, w, h).data;
-  const gray = toGray(rgba, w * h);
-
-  const faceCount = detector!.detect(bitmap).detections.length;
-
-  // Segmentation first: the head top is measured from the person mask.
-  let personProb: Float32Array | null = null;
-  let background: BackgroundStats | null = null;
-  const seg = segmenter!.segment(bitmap);
-  const conf = seg.confidenceMasks;
-  if (conf && conf.length >= 2 && conf[1].width === w && conf[1].height === h) {
-    personProb = conf[1].getAsFloat32Array().slice();
-  }
-  conf?.forEach((m) => m.close());
-  seg.close();
-
-  let metrics: FaceMetrics | null = null;
-  let blendshapes: Record<string, number> | null = null;
-  let shadow = 0;
-  if (faceCount === 1) {
-    const lr = landmarker!.detect(bitmap);
-    const face = lr.faceLandmarks[0];
-    if (face) {
-      const pts: Pt[] = face.map((p) => ({ x: p.x, y: p.y }));
-      metrics = measureFace(pts, w, h, personProb ?? undefined);
-      const cats = lr.faceBlendshapes?.[0]?.categories ?? [];
-      blendshapes = Object.fromEntries(cats.map((c) => [c.categoryName, c.score]));
-      const xs = pts.map((p) => p.x * w);
-      const ys = pts.map((p) => p.y * h);
-      shadow = shadowImbalance(gray, w, {
-        x0: Math.max(0, Math.floor(Math.min(...xs))),
-        y0: Math.max(0, Math.floor(Math.min(...ys))),
-        x1: Math.min(w, Math.ceil(Math.max(...xs))),
-        y1: Math.min(h, Math.ceil(Math.max(...ys))),
-      });
-    }
-  }
-
-  if (personProb) {
-    const hard = new Uint8Array(w * h);
-    for (let i = 0; i < hard.length; i++) hard[i] = personProb[i] >= 0.5 ? 1 : 0;
-    background = backgroundStats(rgba, hard, w, h);
-  }
-
-  return {
-    width: w,
-    height: h,
-    faceCount,
-    metrics,
-    blendshapes,
-    meanLuma: meanLuma(gray),
-    stdLuma: stdLuma(gray),
-    laplacianVar: laplacianVariance(gray, w, h),
-    shadowImbalance: shadow,
-    background,
-    personProb,
-  };
-}
-
-const api = { init, analyze };
+const api = {
+  init: initPhotoModels,
+  analyze: analyzePhoto,
+};
 export type PhotoWorkerApi = typeof api;
 Comlink.expose(api);

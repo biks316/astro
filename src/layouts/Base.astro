@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import YellowCat from '../components/ui/YellowCat';
+import RhinoBuddy from '../components/ui/RhinoBuddy';
+import { mascots } from '../config/mascots';
 
 interface Props {
   title: string;
@@ -41,18 +44,34 @@ const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN as string | unde
     {plausibleSrc && plausibleDomain && <script defer data-domain={plausibleDomain} src={plausibleSrc}></script>}
   </head>
   <body class="min-h-screen antialiased">
-    <header class="border-b border-[var(--color-border)]">
-      <nav class="mx-auto flex max-w-4xl items-center justify-between p-4">
-        <a href="/" class="font-bold">Official Photo &amp; Doc Tools</a>
-        <a href="/about" class="text-sm">About</a>
+    <header class="sticky top-0 z-10 border-b border-[var(--color-border)] bg-[var(--color-bg)]/90 backdrop-blur">
+      <nav class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+        <a href="/" class="flex items-center gap-2 font-bold tracking-tight">
+          <span class="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <span class="hidden sm:inline">Official Photo &amp; Doc Tools</span>
+          <span class="sm:hidden">Photo &amp; Doc Tools</span>
+        </a>
+        <div class="flex items-center gap-1 text-sm font-medium">
+          <a href="/tools/" class="rounded-lg px-3 py-2 transition hover:bg-[var(--color-accent)]/10 hover:text-[var(--color-accent)]">Tools</a>
+          <a href="/about" class="rounded-lg px-3 py-2 transition hover:bg-[var(--color-accent)]/10 hover:text-[var(--color-accent)]">About</a>
+        </div>
       </nav>
     </header>
     <slot />
-    <footer class="mt-16 border-t border-[var(--color-border)] text-sm text-[var(--color-muted)]">
-      <div class="mx-auto max-w-4xl space-y-2 p-4">
-        <p>Not affiliated with any government agency. Always confirm requirements with the official source before submitting.</p>
-        <p>
-          <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a>
+    {mascots.yellowCat && <YellowCat client:idle />}
+    {mascots.rhino && <RhinoBuddy client:idle />}
+    <footer class="mt-16 border-t border-[var(--color-border)] bg-[var(--color-border)]/10 text-sm text-[var(--color-muted)]">
+      <div class="mx-auto max-w-5xl space-y-3 px-4 py-8">
+        <p>🔒 Your files never leave your device. Not affiliated with any government agency. Always confirm requirements with the official source before submitting.</p>
+        <p class="flex flex-wrap gap-x-4 gap-y-1">
+          <a href="/privacy" class="hover:text-[var(--color-accent)] hover:underline">Privacy</a>
+          <a href="/terms" class="hover:text-[var(--color-accent)] hover:underline">Terms</a>
+          <a href="/contact" class="hover:text-[var(--color-accent)] hover:underline">Contact</a>
         </p>
       </div>
     </footer>

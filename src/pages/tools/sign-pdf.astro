@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import SignPdf from '../../components/tools/SignPdf';
+---
+<Base title="sign pdf – free, private, in your browser" description="Free tool to add your signature to a PDF. Files are processed on your device and never uploaded.">
+  <main class="mx-auto max-w-4xl space-y-6 p-4">
+    <h1 class="text-3xl font-bold">sign pdf</h1>
+    <SignPdf client:visible />
+  </main>
+</Base>
