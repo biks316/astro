@@ -1,0 +1,40 @@
+{
+  "id": "ca-passport-photo",
+  "country": "CA",
+  "countryName": "Canada",
+  "document": "Passport photo",
+  "slug": "ca-passport-photo",
+  "output": {
+    "width_mm": 50,
+    "height_mm": 70,
+    "dpi_print": null,
+    "width_px": null,
+    "height_px": null,
+    "min_file_kb": 200,
+    "max_file_kb": 4096,
+    "allowed_formats": ["JPEG"]
+  },
+  "face": {
+    "head_height_ratio_min": 0.443,
+    "head_height_ratio_max": 0.514,
+    "eye_line_ratio_min": null,
+    "eye_line_ratio_max": null
+  },
+  "background": {
+    "description": "Plain white or off-white background (confirm on official page).",
+    "target_hex": "#FFFFFF"
+  },
+  "rules_text": [
+    "Photo must be 50 mm wide by 70 mm high.",
+    "Face must measure 31 to 36 mm from chin to crown of head (printed photos).",
+    "Printed photos are valid for six months from the date taken."
+  ],
+  "manual_checks": [
+    "Two identical, unaltered photos for printed applications.",
+    "Neutral expression, face and eyes clearly visible, no head coverings unless religious or medical."
+  ],
+  "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html",
+  "last_verified": "2026-11-26",
+  "verified": false,
+  "todo": "TODO(verify): printed-photo dimensions and head height are from canada.ca. Digital file size (200 KB to 4 MB) is from the digital spec; the digital head ratio (45 to 50 percent) and the pixel size still need checking at canada.ca/.../digital-photos.html. Background hex and dpi need confirming before verified: true."
+}

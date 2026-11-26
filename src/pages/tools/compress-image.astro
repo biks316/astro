@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import CompressImage from '../../components/tools/CompressImage';
+---
+<Base title="compress image – free, private, in your browser" description="Free compress image tool. Files are processed on your device and never uploaded.">
+  <main class="mx-auto max-w-4xl space-y-6 p-4">
+    <h1 class="text-3xl font-bold">compress image</h1>
+    <CompressImage client:visible />
+  </main>
+</Base>

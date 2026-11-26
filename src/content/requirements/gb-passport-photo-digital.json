@@ -1,0 +1,43 @@
+{
+  "id": "gb-passport-photo-digital",
+  "country": "GB",
+  "countryName": "United Kingdom",
+  "document": "Passport photo (digital)",
+  "slug": "gb-passport-photo-digital",
+  "output": {
+    "width_mm": 35,
+    "height_mm": 45,
+    "dpi_print": null,
+    "width_px": null,
+    "height_px": null,
+    "min_file_kb": 50,
+    "max_file_kb": 10240,
+    "allowed_formats": ["JPEG"]
+  },
+  "face": {
+    "head_height_ratio_min": null,
+    "head_height_ratio_max": null,
+    "eye_line_ratio_min": null,
+    "eye_line_ratio_max": null
+  },
+  "background": {
+    "description": "Plain light-coloured background with clear contrast to the face.",
+    "target_hex": null
+  },
+  "rules_text": [
+    "Digital photo must be a JPEG between 50 KB and 10 MB.",
+    "Minimum 600 px wide and 750 px tall.",
+    "Photo must be in colour, in focus, and not edited with software to change appearance.",
+    "No red eye; no other people or objects in the photo.",
+    "Photo must have been taken within the last month."
+  ],
+  "manual_checks": [
+    "Face looks straight at camera, neutral expression, eyes open, mouth closed.",
+    "No hats or head coverings unless for religious or medical reasons.",
+    "No glasses unless required for medical reasons (confirm on official page)."
+  ],
+  "source_url": "https://www.gov.uk/photos-for-passports/digital-photo-rules",
+  "last_verified": "2026-11-26",
+  "verified": false,
+  "todo": "TODO(verify): file size and format are from gov.uk; the minimum pixel size is 600 x 750 px (no exact size given). Head height ratio, background hex and dpi need confirming against the HMPO Photo standards PDF (v51.0) before verified: true."
+}

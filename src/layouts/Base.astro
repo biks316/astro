@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Prepare photos and documents for official applications. Files are processed on your device.' } = Astro.props;
+// Optional analytics: set PUBLIC_PLAUSIBLE_SRC and PUBLIC_PLAUSIBLE_DOMAIN in .env. Nothing is loaded if unset.
+const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC as string | undefined;
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN as string | undefined;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {plausibleSrc && plausibleDomain && <script defer data-domain={plausibleDomain} src={plausibleSrc}></script>}
+  </head>
+  <body class="min-h-screen antialiased">
+    <header class="border-b border-[var(--color-border)]">
+      <nav class="mx-auto flex max-w-4xl items-center justify-between p-4">
+        <a href="/" class="font-bold">Official Photo &amp; Doc Tools</a>
+        <a href="/about" class="text-sm">About</a>
+      </nav>
+    </header>
+    <slot />
+    <footer class="mt-16 border-t border-[var(--color-border)] text-sm text-[var(--color-muted)]">
+      <div class="mx-auto max-w-4xl space-y-2 p-4">
+        <p>Not affiliated with any government agency. Always confirm requirements with the official source before submitting.</p>
+        <p>
+          <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

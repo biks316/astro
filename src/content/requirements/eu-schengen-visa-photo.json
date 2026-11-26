@@ -1,0 +1,39 @@
+{
+  "id": "eu-schengen-visa-photo",
+  "country": "EU",
+  "countryName": "Schengen Area (generic)",
+  "document": "Visa photo",
+  "slug": "schengen-visa-photo",
+  "output": {
+    "width_mm": 35,
+    "height_mm": 45,
+    "dpi_print": null,
+    "width_px": null,
+    "height_px": null,
+    "min_file_kb": null,
+    "max_file_kb": null,
+    "allowed_formats": []
+  },
+  "face": {
+    "head_height_ratio_min": 0.711,
+    "head_height_ratio_max": 0.8,
+    "eye_line_ratio_min": null,
+    "eye_line_ratio_max": null
+  },
+  "background": {
+    "description": "Light, plain background (exact colour depends on the consulate).",
+    "target_hex": null
+  },
+  "rules_text": [
+    "Photo size 35 x 45 mm.",
+    "Face (chin to crown) about 32 to 36 mm, i.e. roughly 70 to 80 percent of the photo height."
+  ],
+  "manual_checks": [
+    "Face fully visible, looking straight at the camera, neutral expression.",
+    "Confirm extra rules (background colour, file format, file size) with the destination consulate or visa centre."
+  ],
+  "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/photo.html",
+  "last_verified": "2026-11-26",
+  "verified": false,
+  "todo": "TODO(verify): the Schengen area has no single official photo spec. Size 35 x 45 mm is from the Czech MFA page; the 32-36 mm head height is from a German embassy template and a Spanish consulate page. Check the destination consulate and set background, file size and format before verified: true."
+}

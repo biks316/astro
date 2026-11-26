@@ -1,0 +1,38 @@
+{
+  "id": "in-passport-photo",
+  "country": "IN",
+  "countryName": "India",
+  "document": "Passport photo",
+  "slug": "in-passport-photo",
+  "output": {
+    "width_mm": null,
+    "height_mm": null,
+    "dpi_print": null,
+    "width_px": null,
+    "height_px": null,
+    "min_file_kb": null,
+    "max_file_kb": null,
+    "allowed_formats": []
+  },
+  "face": {
+    "head_height_ratio_min": null,
+    "head_height_ratio_max": null,
+    "eye_line_ratio_min": null,
+    "eye_line_ratio_max": null
+  },
+  "background": {
+    "description": "White background (confirm on official Passport Seva photo guidelines).",
+    "target_hex": null
+  },
+  "rules_text": [
+    "Official sources conflict on photo dimensions (35 x 35 mm, 51 x 51 mm and 35 x 45 mm were all found). Confirm before use."
+  ],
+  "manual_checks": [
+    "Photo taken within the last 6 months (confirm on official page).",
+    "Face clearly visible, no glasses unless medically required (confirm on official page)."
+  ],
+  "source_url": "https://www.passportindia.gov.in",
+  "last_verified": "2026-11-26",
+  "verified": false,
+  "todo": "TODO(verify): no official Passport Seva page was retrieved. Dimensions conflict across sources (Paris mission: 51 x 51 mm; SF consulate: 35 x 35 mm; secondary sites: 35 x 45 mm, 630 x 810 px). Verify on passportindia.gov.in and set all null values before verified: true."
+}

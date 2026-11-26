@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PhotoMaker from '../../components/tools/PhotoMaker';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('requirements');
+  return entries.map((entry) => ({
+    params: { country: entry.data.country.toLowerCase(), document: entry.data.slug },
+    props: { req: entry.data },
+  }));
+}
+
+const { req } = Astro.props;
+const title = `${req.countryName} ${req.document} – Free Online Photo Tool`;
+---
+<Base title={title} description={`Make a ${req.countryName} ${req.document.toLowerCase()} on your device. Checks size, head position and lighting. Nothing is uploaded.`}>
+  <main class="mx-auto max-w-4xl space-y-6 p-4">
+    {!req.verified && import.meta.env.DEV && (
+      <div role="status" class="rounded-lg border-2 border-amber-500 bg-amber-50 p-4 font-semibold text-amber-900 dark:bg-amber-950 dark:text-amber-100">
+        Requirements pending verification. Values on this page are not yet confirmed against the official source.
+      </div>
+    )}
+    <h1 class="text-3xl font-bold">{req.countryName} {req.document}</h1>
+    <PhotoMaker client:visible requirement={req} />
+    <p class="text-sm text-[var(--color-muted)]">
+      Source: <a href={req.source_url} rel="noopener nofollow">official guidance</a> · Last verified: {req.last_verified}
+    </p>
+  </main>
+</Base>

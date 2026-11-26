@@ -1,0 +1,47 @@
+{
+  "id": "us-passport-photo",
+  "country": "US",
+  "countryName": "United States",
+  "document": "Passport photo",
+  "slug": "us-passport-photo",
+  "output": {
+    "width_mm": 50.8,
+    "height_mm": 50.8,
+    "size_in": {
+      "width_in": 2,
+      "height_in": 2
+    },
+    "dpi_print": null,
+    "width_px": null,
+    "height_px": null,
+    "min_file_kb": 54,
+    "max_file_kb": 10240,
+    "allowed_formats": [
+      "JPEG"
+    ]
+  },
+  "face": {
+    "head_height_ratio_min": 0.49,
+    "head_height_ratio_max": 0.69,
+    "eye_line_ratio_min": null,
+    "eye_line_ratio_max": null
+  },
+  "background": {
+    "description": "Plain white or off-white background, no shadows (confirm wording on official page).",
+    "target_hex": "#FFFFFF"
+  },
+  "rules_text": [
+    "Photo size is 2 x 2 inches (51 x 51 mm).",
+    "Head (chin to top of head) must measure between 1 and 1 3/8 inches (25 to 35 mm).",
+    "Head should be centred and face the camera directly."
+  ],
+  "manual_checks": [
+    "No glasses (or confirm glasses rules on official page).",
+    "Neutral expression or natural smile, eyes open, mouth closed.",
+    "No hats or head coverings unless for religious or medical reasons."
+  ],
+  "source_url": "https://travel.state.gov/content/travel/en/passports/how-apply/photos.html",
+  "last_verified": "2026-11-26",
+  "verified": false,
+  "todo": "TODO(verify): 2 x 2 in is from travel.state.gov. No official pixel range was found: travel.state.gov pages could not be read (HTTP 403) and the 600 x 600 px figure is NOT supported by any source found, so px and dpi stay null (the tool labels its 300 DPI assumption). The 54 KB to 10 MB range comes from a mirror of the official page, not the live page. Formats conflict (JPG/PNG/HEIC/HEIF vs .JPEG). Check the live upload page, then set values and verified: true."
+}
